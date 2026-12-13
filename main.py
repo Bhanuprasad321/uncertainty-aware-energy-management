@@ -1,23 +1,38 @@
 from pathlib import Path
 
-import pandas as pd
+from src.data_loader import (
+    load_dataset,
+    print_dataset_summary
+)
 
-DATA_PATH = Path(__file__).resolve().parent / "data" / "processed_timeseries.csv"
+
+BASE_DIR = Path(__file__).resolve().parent
+
+DATA_PATH = (
+    BASE_DIR / "data" / "processed_timeseries.csv"
+)
 
 
 def main():
-    df = pd.read_csv(DATA_PATH)
 
-    print("Energy Management System")
-    print("------------------------")
+    print("Uncertainty-Aware Energy Management")
+    print("-----------------------------------")
 
-    print("Dataset loaded successfully!")
-    print("Total rows:", df.shape[0])
-    print("Total columns:", df.shape[1])
-    print("Missing values:", df.isnull().sum().sum())
+    df = load_dataset(DATA_PATH)
 
-    print("\nColumn names:")
-    print(df.columns.tolist())
+    print_dataset_summary(df)
+
+    print("\nFirst 5 energy observations:")
+
+    print(
+        df[
+            [
+                "solar_pv_kw",
+                "building_load_kw",
+                "tariff_inr_kwh",
+            ]
+        ].head()
+    )
 
 
 if __name__ == "__main__":
